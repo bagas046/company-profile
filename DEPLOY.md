@@ -31,11 +31,11 @@ Meta Pixel gratis dan sudah disiapkan di kode. Cara mengaktifkan:
 3. Di Vercel: **Project → Settings → Environment Variables** → tambahkan `VITE_META_PIXEL_ID` = angka Pixel ID → **Redeploy**.
 4. Pixel aktif. Cek di Events Manager → **Test Events** saat membuka website; harus muncul event `PageView`.
 
-Kalau `VITE_META_PIXEL_ID` kosong, kode Pixel **tidak dimuat sama sekali** — tidak ada error dan tidak ada biaya. Jadi aman dipasang sebelum akun Meta dibuat.
+Kalau `VITE_META_PIXEL_ID` kosong, kode Pixel **tidak dimuat sama sekali** — tidak ada error dan tidak ada biaya. Jadi aman dipasang sebelum akun Meta dibuat. Pastikan teks di `/privacy.html` tetap sesuai bila Pixel atau analytics diaktifkan.
 
 ### Keamanan
 
-Header `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, dan `Permissions-Policy` aktif lewat `company-profile/vercel.json` (file yang dibaca Vercel karena Root directory = `company-profile`). HSTS disediakan otomatis oleh Vercel.
+Header `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, dan `Content-Language: id` aktif lewat `company-profile/vercel.json` (file yang dibaca Vercel karena Root directory = `company-profile`). HSTS disediakan otomatis oleh Vercel.
 
 ## Catatan ketentuan Vercel Hobby
 
@@ -46,7 +46,7 @@ Paket gratis Vercel Hobby ditujukan untuk penggunaan **pribadi/non-komersial** (
 Yang sudah aktif di website:
 - `robots.txt` mengizinkan semua crawler dan mencantumkan sitemap.
 - `sitemap.xml` berisi URL canonical.
-- Canonical, Open Graph (termasuk gambar 1200×630), Twitter Card, dan JSON-LD (`WebSite`, `GeneralContractor`, `ItemList` layanan) otomatis mengikuti `VITE_SITE_URL`.
+- Canonical, Open Graph (termasuk gambar 1200×630), Twitter Card, dan JSON-LD (`WebSite`, `GeneralContractor`, `ItemList` layanan) otomatis digenerate dari `src/js/company.js` dan mengikuti `VITE_SITE_URL`.
 - Lighthouse SEO 100/100/100.
 
 Yang perlu kamu lakukan (di luar kode, semua gratis):

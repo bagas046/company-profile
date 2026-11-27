@@ -12,10 +12,7 @@ const ic = (n) => `<i data-lucide="${n}" aria-hidden="true"></i>`;
 const card = (i, t, x) => `<article class="card reveal"><span class="ico">${ic(i)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`;
 const hide = (id, empty) => { if (empty) document.getElementById(id).hidden = true; };
 
-document.title = `${C.name} | ${C.tagline}`;
-document.querySelector('meta[name=description]').content = C.description;
-document.querySelector('meta[property="og:title"]').content = document.title;
-document.querySelector('meta[property="og:description"]').content = C.description;
+// Metadata SEO dihasilkan saat build oleh vite.config.js (satu sumber data: company.js).
 document.querySelectorAll('[data-c]').forEach((n) => {
   const v = C[n.dataset.c];
   n.textContent = v == null ? '' : v;
