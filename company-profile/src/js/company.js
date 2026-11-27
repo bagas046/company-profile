@@ -11,6 +11,18 @@ export default {
   founded: '', // kosong = baris "Berdiri sejak" disembunyikan
 
   address: 'Mondorakan 05/05, Wirogunan, Kartasura, Sukoharjo 57166',
+  addressStructured: {
+    streetAddress: 'Mondorakan 05/05, Wirogunan',
+    addressLocality: 'Kartasura',
+    addressRegion: 'Jawa Tengah',
+    postalCode: '57166',
+    addressCountry: 'ID'
+  },
+  areaServed: [
+    { name: 'Kartasura', type: 'City' },
+    { name: 'Sukoharjo', type: 'City' },
+    { name: 'Jawa Tengah', type: 'AdministrativeArea' }
+  ],
   email: '', // kosong = tidak ditampilkan
   phone: '0852 1881 0617',
   whatsapp: '6285218810617', // 0852 1881 0617 dalam format internasional tanpa +
